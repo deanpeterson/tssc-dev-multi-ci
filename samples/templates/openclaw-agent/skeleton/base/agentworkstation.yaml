@@ -200,17 +200,23 @@ spec:
 {#- Registry skills the hire chose — each becomes a Skill resource in the
     agent's namespace, by reference (a versioned registry coordinate the
     operator fetches and verifies), never by copy. Platform skills need no
-    resource: the operator resolves them from the catalog by name. -#}
+    resource: the operator resolves them from the catalog by name.
+    The resource is named <agent>-<skill> and labelled with the skill's name
+    (operator >= v1.7.82 resolves spec.skillRefs through that label, the
+    agent's own resource first): two agents in one namespace never share a
+    Skill resource, so a second hire pinning a newer version of the same
+    skill cannot fight the first one's GitOps application over it. -#}
 {%- for sk in values.packs or [] %}
 {%- if sk.type == "skill" and not sk.installed %}
 ---
 apiVersion: agentoffice.ai/v1alpha1
 kind: Skill
 metadata:
-  name: ${{ sk.name }}
+  name: ${{ values.name }}-${{ sk.name }}
   labels:
     app.kubernetes.io/managed-by: agent-office
     agentoffice.ai/skill-tier: ${{ sk.tier | default("registry", true) }}
+    agentoffice.ai/skill-name: ${{ sk.name }}
   annotations:
     agentoffice.ai/registry: ${{ sk.registry | default("", true) }}
     agentoffice.ai/pack-ref: ${{ sk.namespace | default("agent-office", true) }}/${{ sk.name }}:${{ sk.version }}
