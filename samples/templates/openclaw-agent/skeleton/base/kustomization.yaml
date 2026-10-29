@@ -21,6 +21,12 @@ resources:
   # operator never mints a gateway; it's a plain declarative resource in
   # this repo, so deleting the repo removes it. Shared agents omit this.
   - agentgateway.yaml
+{%- if values.provider == "openai-codex" and values.gitProvider != "gitea" %}
+  # The gateway's own Codex sign-in: an ExternalSecret from Vault
+  # agent-office/codex/<gateway> (workshop clusters use their
+  # workspace-local secret instead).
+  - codex-credentials.yaml
+{%- endif %}
 {%- endif %}
 {%- if values.createNewKnowledgeBase %}
   # Optional KnowledgeBase CR — emitted only when the template form's

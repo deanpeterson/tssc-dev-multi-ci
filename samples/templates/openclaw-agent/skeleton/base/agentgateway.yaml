@@ -29,10 +29,22 @@ spec:
   # dedicated pod matches the agent's intended runtime.
   image: quay-quay-quay-test.apps.salamander.aimlworkbench.com/deanpeterson/openclaw:v2026.7.1
 {%- if values.provider == "openai-codex" %}
-  # Codex-backed agent: the gateway pod reads ~/.codex/auth.json from the
-  # cluster-managed Codex subscription secret (the same ESO-synced secret
-  # research-gateway uses). The agent never sees raw credentials.
+{%- if values.gitProvider == "gitea" %}
+  # Codex-backed agent on a workshop cluster: the deployer puts a
+  # workspace-local Codex secret in the attendee's namespace. The agent
+  # never sees raw credentials.
   codexCredentialsSecretRef: codex-subscription-credentials
+{%- else %}
+  # Codex-backed agent with this gateway's OWN sign-in:
+  # ${{ values.gatewayRef }}-codex-credentials, synced by ESO from Vault
+  # agent-office/codex/${{ values.gatewayRef }} (codex-credentials.yaml beside
+  # this file). Never share one sign-in between gateways: Codex refresh
+  # tokens are single-use, so two holders cut each other off. A new gateway
+  # starts signed out: in Dev Hub, open the agent's page, find the Codex
+  # Subscription Auth card and press Re-authenticate on this gateway's row.
+  # The agent never sees raw credentials.
+  codexCredentialsSecretRef: ${{ values.gatewayRef }}-codex-credentials
+{%- endif %}
   # The real browser. Convention: a node-host on the KubeVirt VM dials this
   # gateway with display name fedora-black-zebra-36-<gateway>; the operator
   # auto-approves the pairing request whose display name contains
