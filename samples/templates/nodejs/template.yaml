@@ -437,6 +437,7 @@ spec:
         url: ../../skeleton/source-repo
         values:
           name: ${{ parameters.name }}
+          isKonflux: ${{ parameters.mode === 'konflux' }}
           namespace: ${{ parameters.namespace }}
           description: Secure Supply Chain Example for Node.js+Express REST API with advanced continuous integration pipeline covering building, CVE scanning, security scanning, signatures, attestations, SLSA provenance and SBOM along with Gitops-based continuous deployment.
           dockerfile: Dockerfile

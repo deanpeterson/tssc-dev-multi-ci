@@ -437,6 +437,7 @@ spec:
         url: ../../skeleton/source-repo
         values:
           name: ${{ parameters.name }}
+          isKonflux: ${{ parameters.mode === 'konflux' }}
           namespace: ${{ parameters.namespace }}
           description: Secure Supply Chain Example for Python is an interpreted,  object-oriented, high-level programming language with dynamic semantics. This sample demonstrates software supply chain security functionalty using an advanced continuous integration pipeline covering building, CVE scanning, security scanning, signatures, attestations, SLSA provenance and SBOM along with Gitops-based continuous deployment.
           dockerfile: docker/Dockerfile
