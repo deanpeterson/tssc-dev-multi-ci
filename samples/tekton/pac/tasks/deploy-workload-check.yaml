@@ -51,10 +51,23 @@ spec:
           secretKeyRef:
             name: $(params.rox-secret-name)
             key: rox-api-token
+      - name: GITOPS_AUTH_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: $(params.gitops-secret-name)
+            key: password
+      - name: GITOPS_AUTH_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: $(params.gitops-secret-name)
+            key: username
   steps:
     - name: deploy-check
       image: quay.io/redhat-appstudio/rhtap-task-runner:latest
       script: |
+        # Advanced Cluster Security 5.0 serves roxctl only under names that carry the
+        # architecture, so ask for roxctl-linux-amd64 instead of roxctl-linux.
+        sed -i 's#/api/cli/download/roxctl-linux"#/api/cli/download/roxctl-linux-amd64"#' /workspace/source/tssc/acs-*.sh
         echo "running acs-deploy-check"
         /workspace/source/tssc/acs-deploy-check.sh
       volumeMounts:
