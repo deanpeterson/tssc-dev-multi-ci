@@ -400,7 +400,7 @@ spec:
       input:
         appName: ${{ parameters.name }}-app-of-apps
         # name set in rhdh config
-        argoInstance: default
+        argoInstance: tssc
         namespace: tssc-gitops
         repoUrl: https://${{ parameters.ghHost if parameters.hostType === 'GitHub' else (parameters.glHost if parameters.hostType === 'GitLab' else parameters.bbHost) }}${{ ":"+parameters.glPort if parameters.hostType === 'GitLab' and parameters.glPort != 443 }}/${{ parameters.workspace if parameters.hostType === 'Bitbucket' else (parameters.ghOwner if parameters.hostType === 'GitHub' else parameters.glOwner) }}/${{ parameters.repoName }}-gitops.git
         path: './app-of-apps'
@@ -437,6 +437,7 @@ spec:
         url: ../../skeleton/source-repo
         values:
           name: ${{ parameters.name }}
+          isKonflux: ${{ parameters.mode === 'konflux' }}
           namespace: ${{ parameters.namespace }}
           description: Secure Supply Chain Example for C# .Net 6.0 example with advanced continuous integration pipeline covering building, CVE scanning, security scanning, signatures, attestations, SLSA provenance and SBOM along with Gitops-based continuous deployment.
           dockerfile: docker/Dockerfile

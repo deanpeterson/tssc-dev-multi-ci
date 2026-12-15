@@ -55,6 +55,9 @@ spec:
     - name: scan
       image: quay.io/redhat-appstudio/rhtap-task-runner:latest
       script: |
+        # Advanced Cluster Security 5.0 serves roxctl only under names that carry the
+        # architecture, so ask for roxctl-linux-amd64 instead of roxctl-linux.
+        sed -i 's#/api/cli/download/roxctl-linux"#/api/cli/download/roxctl-linux-amd64"#' /workspace/source/tssc/acs-*.sh
         echo "running acs-image-check"
         /workspace/source/tssc/acs-image-check.sh
         echo "running acs-image-scan"
