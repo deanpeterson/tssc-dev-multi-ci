@@ -231,12 +231,12 @@ spec:
           title: Image Registry
           type: string
           description: The image registry host
-          default: quay.apps.salamander.aimlworkbench.com
+          default: quay-quay-quay-test.apps.salamander.aimlworkbench.com
           enum:
-            - quay.apps.salamander.aimlworkbench.com
+            - quay-quay-quay-test.apps.salamander.aimlworkbench.com
             - quay.io
           enumNames:
-            - Quay on this cluster (quay.apps.salamander.aimlworkbench.com)
+            - Quay on this cluster
             - quay.io
         imageOrg:
           title: Image Organization
