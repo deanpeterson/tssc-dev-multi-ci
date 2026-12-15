@@ -42,7 +42,7 @@ spec:
           title: Owner
           type: string
           description: Owner of the component
-          default: user:guest
+          default: user:default/deanpeterson
           ui:field: OwnerPicker
           ui:options:
             catalogFilter:
@@ -82,6 +82,7 @@ spec:
                 ghOwner:
                   title: Repository Owner
                   type: string
+                  default: enterprisewebservice
                   ui:help: The organization, user or project that this repo will belong to
                   
                 ghHost:
@@ -230,13 +231,18 @@ spec:
           title: Image Registry
           type: string
           description: The image registry host
-          default: quay.io
-          ui:autofocus: true
-          ui:help: "You can also provide the on-prem registry host, example: quay-tv2pb.apps.cluster-tv2pb.sandbox1194.opentlc.com"
+          default: quay.apps.salamander.aimlworkbench.com
+          enum:
+            - quay.apps.salamander.aimlworkbench.com
+            - quay.io
+          enumNames:
+            - Quay on this cluster (quay.apps.salamander.aimlworkbench.com)
+            - quay.io
         imageOrg:
           title: Image Organization
           type: string
           description: The organization, user or project that this repo will belong to
+          default: deanpeterson
           
         imageName:
           title: Image Name
