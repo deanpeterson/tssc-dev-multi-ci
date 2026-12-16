@@ -19,6 +19,7 @@ metadata:
   annotations:
     # ArgoCD apps from this template used tssc-gitops as the grouping
     argocd/app-selector: tssc/gitops=${{  values.name  }}
+    datadoghq.com/dashboard-url: "https://deanpeterson.github.io/agent-diagrams/delivery-dashboard.html?org=${{ values.gitRepoOwner }}&app=${{ values.name }}&embed=1"
     backstage.io/kubernetes-id: ${{ values.name }} 
   {%- if values.isKonflux %}
     # Konflux runs the pipelines in default-tenant; TSSC mode finds them by kubernetes-id.
