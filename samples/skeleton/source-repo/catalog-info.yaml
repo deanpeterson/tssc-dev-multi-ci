@@ -12,6 +12,10 @@ metadata:
       title: "Open in Dev Spaces"
       icon: catalog
       type: devspaces
+    - url: "https://deanpeterson.github.io/agent-diagrams/delivery-dashboard.html?org=${{ values.gitRepoOwner }}&app=${{ values.name }}"
+      title: "Delivery numbers (DORA)"
+      icon: dashboard
+      type: dashboard
   annotations:
     # ArgoCD apps from this template used tssc-gitops as the grouping
     argocd/app-selector: tssc/gitops=${{  values.name  }}
